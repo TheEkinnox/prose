@@ -25,6 +25,7 @@ enum class TokenType : uint8_t
     T_RUNE,
     T_STRING,
     T_VOID,
+    T_NULL, // Unrepresentable - Only used internally
 
     KW_NULL,
     KW_TRUE,

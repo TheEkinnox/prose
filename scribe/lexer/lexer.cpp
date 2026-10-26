@@ -77,7 +77,7 @@ static bool GetKeyword(const std::string_view token, TokenType& out)
     for (std::underlying_type_t<TokenType> i = Underlying(TOKEN_FIRST_KEYWORD); i <= Underlying(TOKEN_LAST_KEYWORD); ++i)
     {
         const auto type = static_cast<TokenType>(i);
-        if (token == GetKeyword(type))
+        if (type != TokenType::T_NULL && token == GetKeyword(type))
         {
             out = type;
             return true;
