@@ -30,7 +30,9 @@ struct Postfix
 
 struct CallPostfix : Postfix
 {
-    std::vector<std::unique_ptr<Expression>> arguments;
+    using ArgumentList = std::vector<std::unique_ptr<Expression>>;
+
+    ArgumentList arguments;
 
     explicit CallPostfix(const Token& p_start);
 

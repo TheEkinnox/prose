@@ -31,8 +31,9 @@ struct LiteralExpression : PostfixExpression
 struct ArrayLiteralExpression : PostfixExpression
 {
     T_STATEMENT(ArrayLiteralExpression)
+    using ElementList = std::vector<std::unique_ptr<Expression>>;
 
-    std::vector<std::unique_ptr<Expression>> elements;
+    ElementList elements;
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
 };
@@ -49,9 +50,10 @@ struct IdentifierExpression : PostfixExpression
 struct ConstructionExpression : PostfixExpression
 {
     T_STATEMENT(ConstructionExpression)
+    using ArgumentList = std::vector<std::unique_ptr<Expression>>;
 
     Type type;
-    std::vector<std::unique_ptr<Expression>> arguments;
+    ArgumentList arguments;
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
 };

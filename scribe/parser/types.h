@@ -40,8 +40,10 @@ struct FixedArrayModifier : TypeModifier
 
 struct Type
 {
+    using ModifierList = std::vector<std::unique_ptr<TypeModifier>>;
+
     Token base;
-    std::vector<std::unique_ptr<TypeModifier>> modifiers;
+    ModifierList modifiers;
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const;
 };
