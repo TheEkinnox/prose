@@ -4,7 +4,7 @@
 
 - `i8`/`i16`/`i32`/`i64`: 8, 16, 32, and 64 bit signed integer types respectively
 - `u8`/`u16`/`u32`/`u64`: 8, 16, 32, and 64 bit unsigned integer types respectively
-- `iptr`/`uptr`: Signed and unsigned integer types large enough to hold a pointer.
+- `iptr`/`uptr`: Aliases to the smallest available signed and unsigned integer types large enough to hold a pointer
 - `byte`: single-byte unsigned integer type (alias for `u8`)
 - `f32`/`f64`: 32 and 64 bit floating-point types respectively
 - `bool`: Boolean type (`true` or `false`)
@@ -186,11 +186,11 @@ Note: A type alias is considered equivalent to the aliased type (i.e. with `alia
 
 ### Copyability
 
-Types may be copyable, movable, or both
+Types may be copyable, movable, both or neither.
 
-A type is copyable if and only if all its members are copyable
+A type is copyable if and only if all its members are copyable and none of its members are const.
 
-A type is movable if and only if all its members are movable
+A type is movable if and only if all its members are movable and none of its members are const.
 
 A type composed of both copy-only and move-only members is ill-formed
 
@@ -198,7 +198,7 @@ A copyable type may be copied via normal assignment or argument passing
 
 A movable type may be transferred using `move`
 
-A type that is not copyable must be moved when ownership needs to be transferred
+If a type is movable but not copyable, ownership must be transferred using `move`
 
 Copying or moving a custom type performs the corresponding operation on each of its members
 
@@ -221,8 +221,9 @@ d : i32     // Default initialized to 0
 
 ### Mutability
 
-By default, a variable is mutable. To make it constant (i.e. prevent future assignments), add the `const` keyword before its declaration.
+By default, a variable is mutable. To make its binding constant, add the `const` keyword before its declaration.
 
+Ex:
 ```
 const x = 16
 // x = 3 // This line would fail at compile time
@@ -230,16 +231,28 @@ const x = 16
 
 Notes:
 - `const` modifies the binding, not the underlying type.
-- Using `const` with a reference prevents the referenced object from being modified through that reference.
-- Taking a reference to a `const` object produces a `const` reference.
-- When the type of an inferred reference is deduced from a `const` object, the resulting reference is `const`.
+- `const` does not change the access mutability of an alias.
+- Pointers, references, and slices may provide either mutable or readonly access to the storage they alias.
+  - Creating an alias through mutable access produces a mutable alias.
+  - Creating an alias through readonly access produces a readonly alias.
+- A mutable alias may be implicitly converted to its readonly equivalent.
+- A readonly alias cannot be converted to its mutable equivalent.
+- Readonly access is preserved by any operation, conversion, or cast that derives another alias to the same storage.
+- Any operation that modifies aliased storage, including assignment, increment, decrement, or moving from the aliased value, requires mutable access.
 
 Ex:
 ```
-const x : T
-const y : T& = x
-z = y               // Implicitly creates a const ref
-// invalid : T& = x // Invalid since x is const
+x = 16
+const y = 16
+
+mutablePtr = @x
+readonlyPtr = @y
+
+mutableRef = *mutablePtr
+readonlyRef = *readonlyPtr
+
+mutableRef = 8
+// readonlyRef = 8 // Invalid
 ```
 
 ### Casting
@@ -303,7 +316,7 @@ raw : byte[8] = [0, 1, 2, 3, 4, 5, 6, 7]
 values : i32[] = move raw // Representation cast: the same byte sequence is interpreted as i32 elements
 ```
 
-All pointer types may be explicitly cast to/from `uptr` or `iptr`.
+All mutable pointer types may be explicitly cast to/from `uptr` or `iptr`.
 
 #### Representation casts
 
@@ -330,7 +343,7 @@ values : i32[] = move data
 // values contains 2 i32 elements represented by the 8 bytes previously owned by data
 ```
 
-A conversion whose size is known at compile time is checked by the compiler:
+A conversion whose size is known at compile time is checked by the compiler.
 
 Ex:
 ```
@@ -538,31 +551,35 @@ func2()
 - The index must be an integer value
 - The index may be any valid expression resulting in a single integer
 - Indexing returns a reference to the indexed element
+  - Indexing through mutable access produces a mutable reference
+  - Indexing through readonly access produces a readonly reference
   - String indexing is a special case and produces a byte value rather than a reference
-- Indexing a constant array returns an immutable reference
 - Indexing is bound checked by default. If the index is out of range, the program panics
 
 Ex:
 ```
 const const_array = [1, 2, 3]
-array[i] = const_array[0]
-const ref : i32& = const_array[0]
-// const_array[0] = array[0]        // This line would fail at compile time
-// ref : i32& = const_array[0]      // This line would fail at compile time
+ref = const_array[0] // inferred readonly reference
+
+// const_array[0] = 4 // Invalid
+// ref = 4            // Invalid
 ```
 
 Note: Strings behave like byte arrays - `string` indexing operates on UTF-8 bytes rather than Unicode code points. This means indexing a `string` returns a `byte`
 
 ### Member access
 
-To access members of an object, use the object's identifier followed by a dot (`.`) and the member's identifier
+To access members of an object, use the object's identifier followed by a dot (`.`) and the member's identifier.
 
 Ex:
 ```
 object.member
 ```
 
-Note: `object` may be any expression resulting in a single object (e.g. `array[0].member`, `func().member`)
+Notes:
+- `object` may be any expression resulting in a single object (e.g. `array[0].member`, `func().member`)
+- Accessing a mutable member through mutable access produces a mutable reference
+- Accessing a member through readonly access or accessing a constant member produces a readonly reference
 
 ### Parenthesized expressions
 
@@ -702,7 +719,9 @@ end
 
 The loop variable is scoped to the `for` statement and is not accessible after the loop.
 
-A reference obtained through `value&` does not extend the lifetime of the underlying array or its elements.
+A reference obtained through `value&` does not extend the lifetime of the target collection or its elements.
+
+A reference obtained through `value&` preserves the access mutability of the target collection.
 
 Ex:
 ```
