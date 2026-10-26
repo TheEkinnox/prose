@@ -18,9 +18,10 @@ enum class ModifierType : uint8_t
 
 struct TypeModifier
 {
+    Token start;
     ModifierType type;
 
-    explicit TypeModifier(ModifierType p_type);
+    explicit TypeModifier(const Token& p_start, ModifierType p_type);
     TypeModifier(const TypeModifier&) = default;
     TypeModifier& operator=(const TypeModifier&) = default;
     virtual ~TypeModifier() = default;
@@ -32,7 +33,7 @@ struct FixedArrayModifier : TypeModifier
 {
     std::unique_ptr<Expression> size;
 
-    explicit FixedArrayModifier(std::unique_ptr<Expression>&& p_size);
+    explicit FixedArrayModifier(const Token& p_start, std::unique_ptr<Expression>&& p_size);
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
 };

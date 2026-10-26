@@ -23,6 +23,7 @@ Program
 |  |  |  Base: i32
 |  |  |  Modifiers:
 |  |  |  |  Pointer
+|  |  |  |  |  Start: (4:10) OP_STAR(*)
 |  |  Initializer: None
 |  VariableDeclaration
 |  |  Start: (5:1) IDENTIFIER(ref)
@@ -32,6 +33,7 @@ Program
 |  |  |  Base: i32
 |  |  |  Modifiers:
 |  |  |  |  Reference
+|  |  |  |  |  Start: (5:10) OP_BITWISE_AND(&)
 |  |  Initializer: None
 |  VariableDeclaration
 |  |  Start: (7:1) IDENTIFIER(dynamic)
@@ -41,6 +43,7 @@ Program
 |  |  |  Base: byte
 |  |  |  Modifiers:
 |  |  |  |  DynamicArray
+|  |  |  |  |  Start: (7:15) LBRACKET([)
 |  |  Initializer: None
 |  VariableDeclaration
 |  |  Start: (8:1) IDENTIFIER(fixed)
@@ -50,6 +53,7 @@ Program
 |  |  |  Base: byte
 |  |  |  Modifiers:
 |  |  |  |  FixedArray
+|  |  |  |  |  Start: (8:13) LBRACKET([)
 |  |  |  |  |  (8:14) LIT_INTEGER(16)
 |  |  |  |  |  |  Postfix: None
 |  |  Initializer: None
@@ -61,6 +65,7 @@ Program
 |  |  |  Base: byte
 |  |  |  Modifiers:
 |  |  |  |  Slice
+|  |  |  |  |  Start: (9:13) LBRACKET([)
 |  |  Initializer: None
 |  VariableDeclaration
 |  |  Start: (11:1) IDENTIFIER(complex)
@@ -70,7 +75,9 @@ Program
 |  |  |  Base: u8
 |  |  |  Modifiers:
 |  |  |  |  DynamicArray
+|  |  |  |  |  Start: (11:13) LBRACKET([)
 |  |  |  |  Pointer
+|  |  |  |  |  Start: (11:15) OP_STAR(*)
 |  |  Initializer: None
 |  VariableDeclaration
 |  |  Start: (12:1) IDENTIFIER(other)
@@ -80,7 +87,9 @@ Program
 |  |  |  Base: MyType
 |  |  |  Modifiers:
 |  |  |  |  Pointer
+|  |  |  |  |  Start: (12:15) OP_STAR(*)
 |  |  |  |  FixedArray
+|  |  |  |  |  Start: (12:16) LBRACKET([)
 |  |  |  |  |  (12:17) LIT_INTEGER(4)
 |  |  |  |  |  |  Postfix: None
 |  |  Initializer: None
@@ -92,5 +101,7 @@ Program
 |  |  |  Base: MyType
 |  |  |  Modifiers:
 |  |  |  |  Reference
+|  |  |  |  |  Start: (13:14) OP_BITWISE_AND(&)
 |  |  |  |  Slice
+|  |  |  |  |  Start: (13:15) LBRACKET([)
 |  |  Initializer: None

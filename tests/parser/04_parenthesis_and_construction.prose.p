@@ -65,6 +65,7 @@ Program
 |  |  |  |  |  Base: byte
 |  |  |  |  |  Modifiers:
 |  |  |  |  |  |  FixedArray
+|  |  |  |  |  |  |  Start: (8:14) LBRACKET([)
 |  |  |  |  |  |  |  (8:15) LIT_INTEGER(16)
 |  |  |  |  |  |  |  |  Postfix: None
 |  |  |  |  Arguments: None
@@ -80,4 +81,5 @@ Program
 |  |  |  |  |  Base: byte
 |  |  |  |  |  Modifiers:
 |  |  |  |  |  |  DynamicArray
+|  |  |  |  |  |  |  Start: (9:14) LBRACKET([)
 |  |  |  |  Arguments: None

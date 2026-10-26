@@ -23,6 +23,7 @@ Program
 |  |  |  |  |  Base: i32
 |  |  |  |  |  Modifiers:
 |  |  |  |  |  |  DynamicArray
+|  |  |  |  |  |  |  Start: (6:12) LBRACKET([)
 |  |  |  |  Initializer: None
 |  TypeDeclaration
 |  |  Start: (9:1) KW_TYPE(type)

@@ -10,16 +10,17 @@ NO_WARNINGS_PUSH
 #include <magic_enum/magic_enum.hpp>
 NO_WARNINGS_POP
 
-TypeModifier::TypeModifier(const ModifierType p_type) : type(p_type)
+TypeModifier::TypeModifier(const Token& p_start, const ModifierType p_type) : start(p_start), type(p_type)
 {
 }
 
-std::ostream& TypeModifier::Print(std::ostream& os, const ParserDepthT depth) const
+std::ostream& TypeModifier::Print(std::ostream& os, ParserDepthT depth) const
 {
-    return PrintAtDepth(os, depth, magic_enum::enum_name(type));
+    PrintAtDepth(os, depth++, magic_enum::enum_name(type));
+    return PrintAtDepth(os << '\n', depth, "Start: ") << start;
 }
 
-FixedArrayModifier::FixedArrayModifier(std::unique_ptr<Expression>&& p_size) : TypeModifier(ModifierType::FixedArray), size(std::move(p_size))
+FixedArrayModifier::FixedArrayModifier(const Token& p_start, std::unique_ptr<Expression>&& p_size) : TypeModifier(p_start, ModifierType::FixedArray), size(std::move(p_size))
 {
 }
 
@@ -50,21 +51,21 @@ static bool ParseModifier(TokenStream& stream, std::unique_ptr<TypeModifier>& ou
     Token token;
     if (stream.ConsumeIf(TokenType::OP_STAR, token))
     {
-        out = std::make_unique<TypeModifier>(ModifierType::Pointer);
+        out = std::make_unique<TypeModifier>(token, ModifierType::Pointer);
     }
     else if (stream.ConsumeIf(TokenType::OP_BITWISE_AND, token))
     {
-        out = std::make_unique<TypeModifier>(ModifierType::Reference);
+        out = std::make_unique<TypeModifier>(token, ModifierType::Reference);
     }
     else if (stream.Is(TokenType::LBRACKET))
     {
-        stream.Consume();
+        const Token start = stream.Consume();
 
         token = stream.Peek();
         if (token.type == TokenType::RBRACKET)
         {
             stream.Consume();
-            out = std::make_unique<TypeModifier>(ModifierType::DynamicArray);
+            out = std::make_unique<TypeModifier>(start, ModifierType::DynamicArray);
         }
         else if (token.type == TokenType::COLON)
         {
@@ -73,7 +74,7 @@ static bool ParseModifier(TokenStream& stream, std::unique_ptr<TypeModifier>& ou
             if (!stream.Expect(TokenType::RBRACKET, token))
                 return false;
 
-            out = std::make_unique<TypeModifier>(ModifierType::Slice);
+            out = std::make_unique<TypeModifier>(start, ModifierType::Slice);
         }
         else
         {
@@ -82,7 +83,7 @@ static bool ParseModifier(TokenStream& stream, std::unique_ptr<TypeModifier>& ou
             if (!RequireExpression(stream, arrSize)  || !stream.Expect(TokenType::RBRACKET, token))
                 return false;
 
-            out = std::make_unique<FixedArrayModifier>(std::move(arrSize));
+            out = std::make_unique<FixedArrayModifier>(start, std::move(arrSize));
         }
     }
 

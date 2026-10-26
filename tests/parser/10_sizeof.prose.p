@@ -22,6 +22,7 @@ Program
 |  |  |  |  |  Base: byte
 |  |  |  |  |  Modifiers:
 |  |  |  |  |  |  FixedArray
+|  |  |  |  |  |  |  Start: (2:16) LBRACKET([)
 |  |  |  |  |  |  |  (2:17) LIT_INTEGER(4)
 |  |  |  |  |  |  |  |  Postfix: None
 |  VariableDeclaration

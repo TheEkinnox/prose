@@ -58,6 +58,7 @@ Program
 |  |  |  |  |  Base: Counter
 |  |  |  |  |  Modifiers:
 |  |  |  |  |  |  Reference
+|  |  |  |  |  |  |  Start: (14:31) OP_BITWISE_AND(&)
 |  |  |  |  Initializer: None
 |  |  |  VariableDeclaration
 |  |  |  |  Start: (14:34) IDENTIFIER(amount)
@@ -97,6 +98,7 @@ Program
 |  |  |  |  |  Base: i32
 |  |  |  |  |  Modifiers:
 |  |  |  |  |  |  DynamicArray
+|  |  |  |  |  |  |  Start: (18:24) LBRACKET([)
 |  |  |  |  Initializer: None
 |  |  Body:
 |  |  |  VariableDeclaration
@@ -259,6 +261,7 @@ Program
 |  |  |  |  |  Base: i32
 |  |  |  |  |  Modifiers:
 |  |  |  |  |  |  DynamicArray
+|  |  |  |  |  |  |  Start: (55:17) LBRACKET([)
 |  |  |  |  Initializer:
 |  |  |  |  |  ArrayLiteralExpression
 |  |  |  |  |  |  Start: (55:22) LBRACKET([)
