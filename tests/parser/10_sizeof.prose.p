@@ -47,6 +47,7 @@ Program
 |  |  |  |  |  (4:12) IDENTIFIER(array)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Index
+|  |  |  |  |  |  |  |  Start: (4:17) LBRACKET([)
 |  |  |  |  |  |  |  |  (4:18) LIT_INTEGER(0)
 |  |  |  |  |  |  |  |  |  Postfix: None
 |  VariableDeclaration
@@ -61,6 +62,7 @@ Program
 |  |  |  |  |  (5:12) IDENTIFIER(MyType)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Index
+|  |  |  |  |  |  |  |  Start: (5:18) LBRACKET([)
 |  |  |  |  |  |  |  |  (5:19) LIT_INTEGER(6)
 |  |  |  |  |  |  |  |  |  Postfix: None
 |  VariableDeclaration
@@ -75,6 +77,8 @@ Program
 |  |  |  |  |  (6:12) IDENTIFIER(foo)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (6:15) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  |  |  Start: (6:17) DOT(.)
 |  |  |  |  |  |  |  |  Member: 'member'

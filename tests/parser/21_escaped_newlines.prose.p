@@ -23,6 +23,7 @@ Program
 |  |  |  (5:5) IDENTIFIER(foo)
 |  |  |  |  Postfix:
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (5:8) LPAREN(()
 |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  (6:9) IDENTIFIER(first)
 |  |  |  |  |  |  |  |  Postfix: None

@@ -17,9 +17,10 @@ enum class PostfixType : uint8_t
 
 struct Postfix
 {
+    Token start;
     PostfixType type;
 
-    explicit Postfix(PostfixType p_type);
+    Postfix(const Token& p_start, PostfixType p_type);
     Postfix(const Postfix&) = default;
     Postfix& operator=(const Postfix&) = default;
     virtual ~Postfix() = default;
@@ -31,7 +32,7 @@ struct CallPostfix : Postfix
 {
     std::vector<std::unique_ptr<Expression>> arguments;
 
-    CallPostfix();
+    explicit CallPostfix(const Token& p_start);
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
 };
@@ -40,16 +41,16 @@ struct IndexPostfix : Postfix
 {
     std::unique_ptr<Expression> index;
 
-    explicit IndexPostfix(std::unique_ptr<Expression>&& p_index);
+    explicit IndexPostfix(const Token& p_start, std::unique_ptr<Expression>&& p_index);
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
 };
 
 struct SlicePostfix : Postfix
 {
-    std::unique_ptr<Expression> start, end;
+    std::unique_ptr<Expression> first, last;
 
-    explicit SlicePostfix(std::unique_ptr<Expression>&& p_start, std::unique_ptr<Expression>&& p_end);
+    explicit SlicePostfix(const Token& p_start, std::unique_ptr<Expression>&& p_begin, std::unique_ptr<Expression>&& p_end);
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
 };
@@ -58,7 +59,7 @@ struct MemberAccessPostfix : Postfix
 {
     Token member;
 
-    explicit MemberAccessPostfix(Token p_member);
+    explicit MemberAccessPostfix(const Token& p_start, const Token& p_member);
 
     std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
 };

@@ -20,6 +20,7 @@ Program
 |  |  |  |  |  |  (4:13) IDENTIFIER(prepare)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (4:20) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Case 1
 |  |  |  |  |  Is Fallthrough: false
@@ -31,6 +32,7 @@ Program
 |  |  |  |  |  |  (7:13) IDENTIFIER(execute)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (7:20) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Case 2
 |  |  |  |  |  Is Fallthrough: true
@@ -42,6 +44,7 @@ Program
 |  |  |  |  |  |  (9:13) IDENTIFIER(cleanup)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (9:20) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Default:
 |  |  |  |  |  Start: (11:9) KW_DEFAULT(default)
@@ -49,4 +52,5 @@ Program
 |  |  |  |  |  |  (12:13) IDENTIFIER(fallback)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (12:21) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None

@@ -43,6 +43,7 @@ Program
 |  |  |  |  |  (11:21) IDENTIFIER(State)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  |  |  Start: (11:26) DOT(.)
 |  |  |  |  |  |  |  |  Member: 'Idle'
 |  FunctionDeclaration
 |  |  Start: (14:1) KW_FN(fn)
@@ -75,6 +76,7 @@ Program
 |  |  |  |  |  (15:5) IDENTIFIER(counter)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  |  |  Start: (15:12) DOT(.)
 |  |  |  |  |  |  |  |  Member: 'value'
 |  |  |  |  Right:
 |  |  |  |  |  (15:22) IDENTIFIER(amount)
@@ -113,6 +115,7 @@ Program
 |  |  |  |  |  (21:11) IDENTIFIER(cleanup)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (21:18) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  ForStatement
 |  |  |  |  Start: (23:5) KW_FOR(for)
@@ -166,6 +169,7 @@ Program
 |  |  |  |  |  |  |  |  (29:13) IDENTIFIER(value)
 |  |  |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  |  |  Increment
+|  |  |  |  |  |  |  |  |  |  |  Start: (29:18) OP_INC(++)
 |  |  |  |  |  BinaryExpression
 |  |  |  |  |  |  Operator: OP_ASSIGN_ADD
 |  |  |  |  |  |  Left:
@@ -208,6 +212,7 @@ Program
 |  |  |  |  |  |  (41:13) IDENTIFIER(log)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (41:16) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  |  |  |  (41:17) LIT_STRING("empty")
 |  |  |  |  |  |  |  |  |  |  |  Postfix: None
@@ -221,6 +226,7 @@ Program
 |  |  |  |  |  |  (45:13) IDENTIFIER(log)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (45:16) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  |  |  |  (45:17) LIT_STRING("small")
 |  |  |  |  |  |  |  |  |  |  |  Postfix: None
@@ -230,6 +236,7 @@ Program
 |  |  |  |  |  |  (48:13) IDENTIFIER(log)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (48:16) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  |  |  |  (48:17) LIT_STRING("large")
 |  |  |  |  |  |  |  |  |  |  |  Postfix: None
@@ -274,6 +281,7 @@ Program
 |  |  |  |  |  (57:14) IDENTIFIER(process)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (57:21) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  |  |  (57:22) IDENTIFIER(values)
 |  |  |  |  |  |  |  |  |  |  Postfix: None
@@ -316,3 +324,4 @@ Program
 |  |  |  |  |  |  |  (64:13) IDENTIFIER(copy)
 |  |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  |  Decrement
+|  |  |  |  |  |  |  |  |  |  Start: (64:17) OP_DEC(--)

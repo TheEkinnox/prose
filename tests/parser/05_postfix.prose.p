@@ -8,6 +8,7 @@ Program
 |  |  |  (1:5) IDENTIFIER(foo)
 |  |  |  |  Postfix:
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (1:8) LPAREN(()
 |  |  |  |  |  |  Arguments: None
 |  VariableDeclaration
 |  |  Start: (2:1) IDENTIFIER(b)
@@ -18,6 +19,7 @@ Program
 |  |  |  (2:5) IDENTIFIER(foo)
 |  |  |  |  Postfix:
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (2:8) LPAREN(()
 |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  (2:9) LIT_INTEGER(1)
 |  |  |  |  |  |  |  |  Postfix: None
@@ -34,6 +36,7 @@ Program
 |  |  |  (4:5) IDENTIFIER(array)
 |  |  |  |  Postfix:
 |  |  |  |  |  Index
+|  |  |  |  |  |  Start: (4:10) LBRACKET([)
 |  |  |  |  |  |  (4:11) LIT_INTEGER(0)
 |  |  |  |  |  |  |  Postfix: None
 |  VariableDeclaration
@@ -45,6 +48,7 @@ Program
 |  |  |  (5:5) IDENTIFIER(array)
 |  |  |  |  Postfix:
 |  |  |  |  |  Index
+|  |  |  |  |  |  Start: (5:10) LBRACKET([)
 |  |  |  |  |  |  BinaryExpression
 |  |  |  |  |  |  |  Operator: OP_PLUS
 |  |  |  |  |  |  |  Left:
@@ -63,10 +67,11 @@ Program
 |  |  |  (7:5) IDENTIFIER(array)
 |  |  |  |  Postfix:
 |  |  |  |  |  Slice
-|  |  |  |  |  |  Start:
+|  |  |  |  |  |  Start: (7:10) LBRACKET([)
+|  |  |  |  |  |  First:
 |  |  |  |  |  |  |  (7:11) LIT_INTEGER(1)
 |  |  |  |  |  |  |  |  Postfix: None
-|  |  |  |  |  |  End:
+|  |  |  |  |  |  Last:
 |  |  |  |  |  |  |  (7:13) LIT_INTEGER(3)
 |  |  |  |  |  |  |  |  Postfix: None
 |  VariableDeclaration
@@ -78,8 +83,9 @@ Program
 |  |  |  (8:5) IDENTIFIER(array)
 |  |  |  |  Postfix:
 |  |  |  |  |  Slice
-|  |  |  |  |  |  Start: None
-|  |  |  |  |  |  End:
+|  |  |  |  |  |  Start: (8:10) LBRACKET([)
+|  |  |  |  |  |  First: None
+|  |  |  |  |  |  Last:
 |  |  |  |  |  |  |  (8:12) LIT_INTEGER(3)
 |  |  |  |  |  |  |  |  Postfix: None
 |  VariableDeclaration
@@ -91,10 +97,11 @@ Program
 |  |  |  (9:5) IDENTIFIER(array)
 |  |  |  |  Postfix:
 |  |  |  |  |  Slice
-|  |  |  |  |  |  Start:
+|  |  |  |  |  |  Start: (9:10) LBRACKET([)
+|  |  |  |  |  |  First:
 |  |  |  |  |  |  |  (9:11) LIT_INTEGER(1)
 |  |  |  |  |  |  |  |  Postfix: None
-|  |  |  |  |  |  End: None
+|  |  |  |  |  |  Last: None
 |  VariableDeclaration
 |  |  Start: (10:1) IDENTIFIER(h)
 |  |  IsConst: false
@@ -104,8 +111,9 @@ Program
 |  |  |  (10:5) IDENTIFIER(array)
 |  |  |  |  Postfix:
 |  |  |  |  |  Slice
-|  |  |  |  |  |  Start: None
-|  |  |  |  |  |  End: None
+|  |  |  |  |  |  Start: (10:10) LBRACKET([)
+|  |  |  |  |  |  First: None
+|  |  |  |  |  |  Last: None
 |  VariableDeclaration
 |  |  Start: (12:1) IDENTIFIER(i)
 |  |  IsConst: false
@@ -115,6 +123,7 @@ Program
 |  |  |  (12:5) IDENTIFIER(object)
 |  |  |  |  Postfix:
 |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  Start: (12:11) DOT(.)
 |  |  |  |  |  |  Member: 'member'
 |  VariableDeclaration
 |  |  Start: (14:1) IDENTIFIER(j)
@@ -125,8 +134,10 @@ Program
 |  |  |  (14:5) IDENTIFIER(foo)
 |  |  |  |  Postfix:
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (14:8) LPAREN(()
 |  |  |  |  |  |  Arguments: None
 |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  Start: (14:10) DOT(.)
 |  |  |  |  |  |  Member: 'member'
 |  VariableDeclaration
 |  |  Start: (15:1) IDENTIFIER(k)
@@ -137,8 +148,10 @@ Program
 |  |  |  (15:5) IDENTIFIER(foo)
 |  |  |  |  Postfix:
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (15:8) LPAREN(()
 |  |  |  |  |  |  Arguments: None
 |  |  |  |  |  Index
+|  |  |  |  |  |  Start: (15:10) LBRACKET([)
 |  |  |  |  |  |  (15:11) LIT_INTEGER(0)
 |  |  |  |  |  |  |  Postfix: None
 |  VariableDeclaration
@@ -150,11 +163,14 @@ Program
 |  |  |  (16:5) IDENTIFIER(foo)
 |  |  |  |  Postfix:
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (16:8) LPAREN(()
 |  |  |  |  |  |  Arguments: None
 |  |  |  |  |  Index
+|  |  |  |  |  |  Start: (16:10) LBRACKET([)
 |  |  |  |  |  |  (16:11) LIT_INTEGER(0)
 |  |  |  |  |  |  |  Postfix: None
 |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  Start: (16:13) DOT(.)
 |  |  |  |  |  |  Member: 'member'
 |  VariableDeclaration
 |  |  Start: (17:1) IDENTIFIER(m)
@@ -165,11 +181,15 @@ Program
 |  |  |  (17:5) IDENTIFIER(objects)
 |  |  |  |  Postfix:
 |  |  |  |  |  Index
+|  |  |  |  |  |  Start: (17:12) LBRACKET([)
 |  |  |  |  |  |  (17:13) IDENTIFIER(index)
 |  |  |  |  |  |  |  Postfix: None
 |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  Start: (17:19) DOT(.)
 |  |  |  |  |  |  Member: 'member'
 |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  Start: (17:26) DOT(.)
 |  |  |  |  |  |  Member: 'foo'
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (17:30) LPAREN(()
 |  |  |  |  |  |  Arguments: None

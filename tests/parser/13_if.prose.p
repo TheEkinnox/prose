@@ -92,6 +92,7 @@ Program
 |  |  |  |  |  |  |  |  |  (21:13) IDENTIFIER(foo)
 |  |  |  |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  |  |  |  Start: (21:16) LPAREN(()
 |  |  |  |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  |  |  |  Conditional branches: None
 |  |  |  |  |  |  |  Default branch:
@@ -100,6 +101,7 @@ Program
 |  |  |  |  |  |  |  |  |  (23:13) IDENTIFIER(bar)
 |  |  |  |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  |  |  |  Start: (23:16) LPAREN(()
 |  |  |  |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Conditional branches: None
 |  |  |  |  Default branch: None

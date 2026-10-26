@@ -20,6 +20,7 @@ Program
 |  |  |  |  |  |  (5:13) IDENTIFIER(func1)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (5:18) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Case 1
 |  |  |  |  |  Is Fallthrough: false
@@ -31,6 +32,7 @@ Program
 |  |  |  |  |  |  (7:13) IDENTIFIER(func2)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (7:18) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Default:
 |  |  |  |  |  Start: (8:9) KW_DEFAULT(default)
@@ -38,6 +40,7 @@ Program
 |  |  |  |  |  |  (9:13) IDENTIFIER(funcDefault)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (9:24) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  SwitchStatement
 |  |  |  |  Start: (13:5) KW_SWITCH(switch)
@@ -54,6 +57,7 @@ Program
 |  |  |  |  |  |  (15:13) IDENTIFIER(func1)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (15:18) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Case 1
 |  |  |  |  |  Is Fallthrough: false
@@ -65,6 +69,7 @@ Program
 |  |  |  |  |  |  (17:13) IDENTIFIER(func2)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (17:18) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  Default: None
 |  |  |  SwitchStatement
@@ -79,6 +84,7 @@ Program
 |  |  |  |  |  |  (23:13) IDENTIFIER(funcDefault)
 |  |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  |  Start: (23:24) LPAREN(()
 |  |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  SwitchStatement
 |  |  |  |  Start: (27:5) KW_SWITCH(switch)

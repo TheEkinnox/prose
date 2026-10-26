@@ -39,6 +39,7 @@ Program
 |  |  |  (5:5) IDENTIFIER(MyType)
 |  |  |  |  Postfix:
 |  |  |  |  |  Call
+|  |  |  |  |  |  Start: (5:11) LPAREN(()
 |  |  |  |  |  |  Arguments: None
 |  VariableDeclaration
 |  |  Start: (7:1) IDENTIFIER(e)

@@ -19,6 +19,7 @@ Program
 |  |  |  |  |  (3:5) IDENTIFIER(a)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  |  |  Start: (3:6) DOT(.)
 |  |  |  |  |  |  |  |  Member: 'member'
 |  |  |  |  Right:
 |  |  |  |  |  (3:16) LIT_INTEGER(1)

@@ -10,16 +10,17 @@ NO_WARNINGS_PUSH
 #include <magic_enum/magic_enum.hpp>
 NO_WARNINGS_POP
 
-Postfix::Postfix(const PostfixType p_type) : type(p_type)
+Postfix::Postfix(const Token& p_start, const PostfixType p_type) : start(p_start), type(p_type)
 {
 }
 
-std::ostream& Postfix::Print(std::ostream& os, const ParserDepthT depth) const
+std::ostream& Postfix::Print(std::ostream& os, ParserDepthT depth) const
 {
-    return PrintAtDepth(os, depth, magic_enum::enum_name(type));
+    PrintAtDepth(os, depth++, magic_enum::enum_name(type));
+    return PrintAtDepth(os << '\n', depth, "Start: ") << start;
 }
 
-CallPostfix::CallPostfix() : Postfix(PostfixType::Call)
+CallPostfix::CallPostfix(const Token& p_start) : Postfix(p_start, PostfixType::Call)
 {
 }
 
@@ -37,7 +38,7 @@ std::ostream& CallPostfix::Print(std::ostream& os, ParserDepthT depth) const
     return os;
 }
 
-IndexPostfix::IndexPostfix(std::unique_ptr<Expression>&& p_index) : Postfix(PostfixType::Index), index(std::move(p_index))
+IndexPostfix::IndexPostfix(const Token& p_start, std::unique_ptr<Expression>&& p_index) : Postfix(p_start, PostfixType::Index), index(std::move(p_index))
 {
 }
 
@@ -47,30 +48,30 @@ std::ostream& IndexPostfix::Print(std::ostream& os, ParserDepthT depth) const
     return index->Print(os, depth);
 }
 
-SlicePostfix::SlicePostfix(std::unique_ptr<Expression>&& p_start, std::unique_ptr<Expression>&& p_end)
-    : Postfix(PostfixType::Slice), start(std::move(p_start)), end(std::move(p_end))
+SlicePostfix::SlicePostfix(const Token& p_start, std::unique_ptr<Expression>&& p_begin, std::unique_ptr<Expression>&& p_end)
+    : Postfix(p_start, PostfixType::Slice), first(std::move(p_begin)), last(std::move(p_end))
 {
 }
 
 std::ostream& SlicePostfix::Print(std::ostream& os, ParserDepthT depth) const
 {
     Postfix::Print(os, depth++) << '\n';
-    PrintAtDepth(os, depth, "Start:");
-    if (start)
-        start->Print(os << '\n', depth + 1);
+    PrintAtDepth(os, depth, "First:");
+    if (first)
+        first->Print(os << '\n', depth + 1);
     else
         os << " None";
 
-    PrintAtDepth(os << '\n', depth, "End:");
-    if (end)
-        end->Print(os << '\n', depth + 1);
+    PrintAtDepth(os << '\n', depth, "Last:");
+    if (last)
+        last->Print(os << '\n', depth + 1);
     else
         os << " None";
 
     return os;
 }
 
-MemberAccessPostfix::MemberAccessPostfix(Token p_member) : Postfix(PostfixType::MemberAccess), member(std::move(p_member))
+MemberAccessPostfix::MemberAccessPostfix(const Token& p_start, const Token& p_member) : Postfix(p_start, PostfixType::MemberAccess), member(p_member)
 {
 }
 
@@ -88,7 +89,7 @@ bool ParseCallPostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)
     if (!stream.Expect(TokenType::LPAREN, token))
         return false;
 
-    CallPostfix call;
+    CallPostfix call(token);
     token = stream.Peek();
 
     bool isFirst = true;
@@ -117,6 +118,7 @@ static bool ParseIndexOrSlicePostfix(TokenStream& stream, std::unique_ptr<Postfi
     if (!stream.Expect(TokenType::LBRACKET, token))
         return false;
 
+    Token startToken = token;
     token = stream.Peek();
 
     std::unique_ptr<Expression> indexOrFirst;
@@ -131,11 +133,11 @@ static bool ParseIndexOrSlicePostfix(TokenStream& stream, std::unique_ptr<Postfi
         if (token.type != TokenType::RBRACKET && !RequireExpression(stream, last))
             return false;
 
-        out = std::make_unique<SlicePostfix>(std::move(indexOrFirst), std::move(last));
+        out = std::make_unique<SlicePostfix>(startToken, std::move(indexOrFirst), std::move(last));
     }
     else
     {
-        out = std::make_unique<IndexPostfix>(std::move(indexOrFirst));
+        out = std::make_unique<IndexPostfix>(startToken, std::move(indexOrFirst));
     }
 
     return stream.Expect(TokenType::RBRACKET, token);
@@ -148,11 +150,12 @@ static bool ParseMemberAccessPostfix(TokenStream& stream, std::unique_ptr<Postfi
 
     if (!stream.Expect(TokenType::DOT, token))
         return false;
+    Token startToken = token;
 
     if (!stream.Expect(TokenType::IDENTIFIER, token))
         return false;
 
-    out = std::make_unique<MemberAccessPostfix>(std::move(token));
+    out = std::make_unique<MemberAccessPostfix>(startToken, token);
     return true;
 }
 
@@ -174,12 +177,10 @@ bool ParsePostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)
             return false;
         break;
     case TokenType::OP_INC:
-        stream.Consume();
-        out = std::make_unique<Postfix>(PostfixType::Increment);
+        out = std::make_unique<Postfix>(stream.Consume(), PostfixType::Increment);
         break;
     case TokenType::OP_DEC:
-        stream.Consume();
-        out = std::make_unique<Postfix>(PostfixType::Decrement);
+        out = std::make_unique<Postfix>(stream.Consume(), PostfixType::Decrement);
         break;
     default:
         break;

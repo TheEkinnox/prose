@@ -14,6 +14,7 @@ Program
 |  |  |  |  |  (4:9) IDENTIFIER(work)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (4:13) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  RepeatStatement
 |  |  |  |  Start: (7:5) KW_REPEAT(repeat)
@@ -24,6 +25,7 @@ Program
 |  |  |  |  |  (8:9) IDENTIFIER(work)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (8:13) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  RepeatStatement
 |  |  |  |  Start: (11:5) KW_REPEAT(repeat)
@@ -34,6 +36,7 @@ Program
 |  |  |  |  |  (12:9) IDENTIFIER(work)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (12:13) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  WhileStatement
 |  |  |  |  Start: (17:5) KW_WHILE(while)

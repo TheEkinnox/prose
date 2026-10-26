@@ -24,6 +24,7 @@ Program
 |  |  |  |  |  (3:9) IDENTIFIER(process)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (3:16) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  |  |  (3:17) IDENTIFIER(i)
 |  |  |  |  |  |  |  |  |  |  Postfix: None
@@ -39,6 +40,7 @@ Program
 |  |  |  |  |  (7:9) IDENTIFIER(process)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (7:16) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  |  |  (7:17) IDENTIFIER(value)
 |  |  |  |  |  |  |  |  |  |  Postfix: None
@@ -54,6 +56,7 @@ Program
 |  |  |  |  |  (11:9) IDENTIFIER(value)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Increment
+|  |  |  |  |  |  |  |  Start: (11:14) OP_INC(++)
 |  |  |  ForStatement
 |  |  |  |  Start: (14:5) KW_FOR(for)
 |  |  |  |  Iterator:
@@ -87,6 +90,7 @@ Program
 |  |  |  |  |  (15:9) IDENTIFIER(process)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (15:16) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments:
 |  |  |  |  |  |  |  |  |  (15:17) IDENTIFIER(i)
 |  |  |  |  |  |  |  |  |  |  Postfix: None

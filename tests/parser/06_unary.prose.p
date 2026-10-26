@@ -92,6 +92,7 @@ Program
 |  |  |  (10:5) IDENTIFIER(counter)
 |  |  |  |  Postfix:
 |  |  |  |  |  Increment
+|  |  |  |  |  |  Start: (10:12) OP_INC(++)
 |  VariableDeclaration
 |  |  Start: (11:1) IDENTIFIER(i)
 |  |  IsConst: false
@@ -101,6 +102,7 @@ Program
 |  |  |  (11:5) IDENTIFIER(counter)
 |  |  |  |  Postfix:
 |  |  |  |  |  Decrement
+|  |  |  |  |  |  Start: (11:12) OP_DEC(--)
 |  VariableDeclaration
 |  |  Start: (13:1) IDENTIFIER(j)
 |  |  IsConst: false
@@ -113,6 +115,7 @@ Program
 |  |  |  |  |  (13:6) IDENTIFIER(array)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Index
+|  |  |  |  |  |  |  |  Start: (13:11) LBRACKET([)
 |  |  |  |  |  |  |  |  (13:12) LIT_INTEGER(0)
 |  |  |  |  |  |  |  |  |  Postfix: None
 |  |  |  |  Postfix: None
@@ -128,8 +131,10 @@ Program
 |  |  |  |  |  (14:6) IDENTIFIER(foo)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Call
+|  |  |  |  |  |  |  |  Start: (14:9) LPAREN(()
 |  |  |  |  |  |  |  |  Arguments: None
 |  |  |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  |  |  Start: (14:11) DOT(.)
 |  |  |  |  |  |  |  |  Member: 'enabled'
 |  |  |  |  Postfix: None
 |  VariableDeclaration
@@ -144,6 +149,7 @@ Program
 |  |  |  |  |  (15:6) IDENTIFIER(array)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Index
+|  |  |  |  |  |  |  |  Start: (15:11) LBRACKET([)
 |  |  |  |  |  |  |  |  (15:12) IDENTIFIER(index)
 |  |  |  |  |  |  |  |  |  Postfix: None
 |  |  |  |  Postfix: None
@@ -159,6 +165,7 @@ Program
 |  |  |  |  |  (16:10) IDENTIFIER(objects)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  Index
+|  |  |  |  |  |  |  |  Start: (16:17) LBRACKET([)
 |  |  |  |  |  |  |  |  (16:18) IDENTIFIER(index)
 |  |  |  |  |  |  |  |  |  Postfix: None
 |  |  |  |  Postfix: None
@@ -174,5 +181,6 @@ Program
 |  |  |  |  |  (17:7) IDENTIFIER(object)
 |  |  |  |  |  |  Postfix:
 |  |  |  |  |  |  |  MemberAccess
+|  |  |  |  |  |  |  |  Start: (17:13) DOT(.)
 |  |  |  |  |  |  |  |  Member: 'member'
 |  |  |  |  Postfix: None
