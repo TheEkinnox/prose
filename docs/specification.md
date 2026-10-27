@@ -324,11 +324,24 @@ See the `Memory Model` section.
 
 ##### Arrays
 
-A representation cast involving an owning array must transfer ownership of the represented storage to the resulting array using `move`.
+A representation cast between owning arrays follows the normal copy and move semantics of arrays.
 
-The implementation may reuse the original storage or relocate its bytes into storage suitable for the resulting array.
+When copied, the resulting array owns independent storage. When moved, ownership of the source storage is transferred and the source becomes moved-from.
+
+The copy/move operation is always performed before reinterpreting the storage.
 
 Relocation must preserve the represented byte sequence and does not constitute a numeric or element-wise conversion.
+
+Ex:
+```
+data : byte[] = make byte[8]
+
+values : i32[] = data
+movedValues : i32[] = move data
+
+// values owns independent storage
+// data is moved-from
+```
 
 The conversion must represent the entire underlying storage. If the storage size is not an exact multiple of the target element size, the conversion is invalid.
 
@@ -336,41 +349,25 @@ If the incompatibility can be determined at compile time, the program is ill-for
 
 Ex:
 ```
-data : byte[] = make byte[8]
-values : i32[] = move data
+fixed : byte[8] = [0, 1, 2, 3, 4, 5, 6, 7]
+fixedValues : i32[] = fixed // Valid: 8 bytes can represent 2 i32 values
 
-// data is now moved-from
-// values contains 2 i32 elements represented by the 8 bytes previously owned by data
+// invalid : byte[9] = [0..9]
+// invalidValues : i32[] = invalid // This would fail at compile-time
+
+dynamic : byte[] = ...
+dynamicValues : i32[] = dynamic // Panics if the size is incompatible
 ```
 
-A conversion whose size is known at compile time is checked by the compiler.
+Converting the resulting array back to its previous element type is reversible as long as the complete storage is represented by the target type.
 
 Ex:
 ```
-data : byte[8] = [0, 1, 2, 3, 4, 5, 6, 7]
-values : i32[] = move data // Valid: 8 bytes can represent 2 i32 values
+source : byte[] = make byte[8]
+values : i32[] = move source
+recast : byte[] = move values
 
-// data : byte[9] = ...
-// values : i32[] = move data // Compile-time error
-```
-
-When the size is only known at runtime, the conversion is checked at runtime:
-
-Ex:
-```
-data : byte[] = ...
-values : i32[] = move data // Panics if the size of data cannot be represented entirely as i32 values
-```
-
-Converting the resulting array back to its original element type is reversible as long as the complete storage is represented by the target type
-
-Ex:
-```
-data : byte[] = make byte[8]
-values : i32[] = move data
-data2 : byte[] = move values
-
-// data2 represents the same byte sequence originally represented by data
+// recast represents the same byte sequence previously represented by source
 ```
 
 ##### Slices
