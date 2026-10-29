@@ -521,6 +521,21 @@ foo
 my_variable
 ```
 
+Accessing a variable through its identifier produces a reference to the variable.
+The mutability of the reference is determined by that of the variable.
+
+Ex:
+```
+x = 5
+copy : i32 = x // copies the value of x into copy
+ref = x // ref is a mutable reference to x
+ref = 6 // x is now 6
+
+const y = 7
+const_ref = y // const_ref is a readonly reference to y
+// const_ref = 8 // Invalid
+```
+
 ### Unary operators
 
 - `++x`: Prefix increment
@@ -531,6 +546,110 @@ my_variable
 - `@x`: Address-of
 - `*x`: Dereference
 - `move x`: Move
+
+#### Increments and decrements
+
+Increments or decrements the target by 1 and returns a reference to the updated value.
+
+Note: The target must be a reference to a mutable numeric value.
+
+Ex:
+```
+a = 0
+b = ++a // a == 1; b is a ref to a
+
+c = 1
+d = --c // c == 0; d is a ref to c
+```
+
+#### Negation
+
+Returns the negated equivalent of the target value.
+
+Notes:
+- The target must be a numeric or boolean value
+- On a numeric value, the result preserves its type.
+- On a boolean value, this is equivalent to casting it to `i32` and negating the result
+
+Ex:
+```
+x : i16 = 6
+a = -x    // equivalent to a : i16 = -6
+b = -true // equivalent to b : i32 = -1
+```
+
+#### Logical not
+
+Interprets the target in a boolean context and returns its logical negation as a `bool`.
+
+Ex:
+```
+a = true
+not_a = !a // not_a == false
+
+b = 0
+not_b = !b // not_b == true
+```
+
+#### Bitwise not
+
+Returns the bitwise complement of the target value.
+
+Notes:
+- The target must be an integer or boolean value
+- On a numeric value, the result preserves its type
+- On a boolean value, this is equivalent to casting it to `i32` and performing a bitwise not on the result
+
+Ex:
+```
+x : u8 = 0
+y = ~x // y == 255 (0b11111111)
+```
+
+#### Address-of
+
+Produces a pointer to the target.
+
+Notes:
+- The target must be a reference.
+- The resulting pointer preserves the mutability of the target.
+
+Ex:
+```
+x = 6
+ptr : i32* = @x
+```
+
+#### Dereference
+
+Converts a pointer to a reference to its target.
+
+Notes:
+- The target must be a pointer.
+- The resulting reference preserves the mutability of the target.
+
+Ex:
+```
+x = 6
+ptr = @x
+ref : i32& = *ptr
+```
+
+#### Move
+
+Transfers the target and, when applicable, its ownership.
+
+Notes:
+- The target must be a mutable reference.
+- The target must designate an owned value.
+
+Ex:
+```
+a = make i32[6]
+b = move a
+
+// a is moved from; b is the new owner of the storage
+```
 
 ### Binary operators
 
@@ -592,7 +711,7 @@ a : i32 = x += 2  // Assigns x + 2 to x and initializes a with the resulting val
 
 ### Postfix operators
 
-#### Postfix incremment
+#### Postfix increment
 
 Increments the target by 1 and returns its original value.
 
