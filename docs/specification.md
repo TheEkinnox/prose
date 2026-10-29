@@ -2,13 +2,13 @@
 
 ## Built-In Types
 
-- `i8`/`i16`/`i32`/`i64`: 8, 16, 32, and 64 bit signed integer types respectively
-- `u8`/`u16`/`u32`/`u64`: 8, 16, 32, and 64 bit unsigned integer types respectively
+- `i8`/`i16`/`i32`/`i64`: 8, 16, 32, and 64-bit signed integer types respectively
+- `u8`/`u16`/`u32`/`u64`: 8, 16, 32, and 64-bit unsigned integer types respectively
 - `iptr`/`uptr`: Aliases to the smallest available signed and unsigned integer types large enough to hold a pointer
 - `byte`: single-byte unsigned integer type (alias for `u8`)
 - `f32`/`f64`: 32 and 64 bit floating-point types respectively
 - `bool`: Boolean type (`true` or `false`)
-- `rune`: 4 byte Unicode code point type
+- `rune`: 4-byte Unicode code point type
 - `string`: Immutable UTF-8 byte sequence
 - `void`: 0 byte type
 
@@ -27,7 +27,7 @@ Notes:
 - `[:]`: Slice modifier
 
 Notes:
-- Type modifiers are always applied from left to right. This means reading them from right to left will provide a clear understanding of the type (e.g.: `u8[]*` is a pointer to a dynamic array of 8 bit unsigned integers)
+- Type modifiers are always applied from left to right. This means reading them from right to left will provide a clear understanding of the type (e.g.: `u8[]*` is a pointer to a dynamic array of 8-bit unsigned integers)
 - Type modifiers must be placed after the type (e.g.: `u8[]` is valid but `[]u8` is not) this makes code easier to parse and reason about for both the programmer and compiler
 
 ### More about pointers
@@ -56,7 +56,7 @@ Notes:
 
 ### More about arrays
 
-By default, arrays are dynamic (think C# `List` or C++ `vector`) unless a size is specified (e.g. `u8[]` would be a dynamic array of 8 bit unsigned integers and `byte[4]` would be a fixed array of 4 bytes)
+By default, arrays are dynamic (think C# `List` or C++ `vector`) unless a size is specified (e.g. `u8[]` would be a dynamic array of 8-bit unsigned integers and `byte[4]` would be a fixed array of four (4) bytes)
 
 The size of a fixed array must be a constant expression evaluating to an integer
 
@@ -74,7 +74,7 @@ Two arrays are considered equal if their contents are equal
 
 A slice is a non-owning view over a contiguous sequence of values.
 
-A slice contains sufficient information to access a portion of another collection, such as a pointer and length
+A slice contains enough information to access a portion of another collection, such as a pointer and length
 
 A slice may reference another slice
 
@@ -97,7 +97,7 @@ data[first:] // Takes all elements from `first` to the end of the collection
 data[:]      // Takes all elements in the collection
 ```
 
-Note: The start and end indices of a slice are inclusive - the resulting slice contains every element from `first` through `last`, inclusively
+Note: The start and end indices of a slice are inclusive. The resulting slice contains every element from `first` through `last`, inclusively
 
 ## Custom types
 
@@ -182,11 +182,11 @@ Notes:
 
 To create a type alias, use the following syntax: `alias <name> = <type>`
 
-Note: A type alias is considered equivalent to the aliased type (i.e. with `alias byte = u8` the alias `byte` is interchangeable with `u8`)
+Note: A type alias is considered equivalent to the aliased type (i.e., with `alias byte = u8` the alias `byte` is interchangeable with `u8`)
 
 ### Copyability
 
-Types may be copyable, movable, both or neither.
+Types may be copyable, movable, both, or neither.
 
 A type is copyable if and only if all its members are copyable and none of its members are const.
 
@@ -280,7 +280,7 @@ Explicit conversion from an integer to `bool` produces `false` for zero and `tru
 
 Values normally produced as `bool`, including explicit numeric conversions, use the canonical byte representations 0 and 1.
 
-A `bool` may be directly compared with an integer value. For such comparisons, the underlying byte representation of the `bool` is treated as a u8 value.
+A `bool` may be directly compared with an integer value. For such comparisons, the underlying byte representation of the `bool` is treated as a `u8` value.
 
 Ex:
 ```
@@ -359,7 +359,7 @@ dynamic : byte[] = ...
 dynamicValues : i32[] = dynamic // Panics if the size is incompatible
 ```
 
-Converting the resulting array back to its previous element type is reversible as long as the complete storage is represented by the target type.
+Converting the resulting array back to its previous element type is reversible as long as the target type represents the complete storage.
 
 Ex:
 ```
@@ -410,17 +410,46 @@ comment */
 
 ### Literals
 
-- Integer literals are represented with numbers (`0-9`) and apostrophes (`'`) may be used as digit separators between digits (e.g. `42`, `1'000`)
-- Floating-point literals are composed of an integer literal for the integer part, optionally followed by a dot (`.`) and another integer literal for the decimal part (e.g. `3.14`)
-  - At least one of the integer part or decimal part must be set (e.g. `.14` and `3.` are valid but a single `.` is not considered a floating-point literal)
-  - When lexing a numeric literal, a `.` followed immediately by another `.` does not belong to the numeric literal.
-- Boolean literals are represented using the `true` and `false` keywords
-- Rune literals are represented by a single UTF-8 character between apostrophes (`'`) (e.g. `'a'`)
-- String literals are represented by zero or more UTF-8 characters between quotation marks (`"`) and may contain line breaks (e.g. `"hello"`, `""`)
-- Array literals are represented by a potentially empty comma-separated list of expressions enclosed between brackets (`[`) (e.g. `[]`, `[var1]`, `[1, 2, 3]`)
-- Null literals are represented by the `null` keyword
+**Integer literals** are represented with numbers (`0-9`) and apostrophes (`'`) may be used as digit separators between digits (e.g. `42`, `1'000`)
 
-Note: String and rune delimiters terminate their respective literals unless escaped.
+Notes:
+- Integer literals default to the smallest available type able to hold the literal value between `i32`, `i64` and `u64`
+- If none of these types can hold the literal value, the program is ill-formed.
+
+___
+
+**Floating-point literals** are composed of an integer literal for the integer part, optionally followed by a dot (`.`) and another integer literal for the decimal part (e.g. `3.14`)
+
+Notes:
+- At least one of the integer part or decimal part must be set (e.g. `.14` and `3.` are valid but a single `.` is not considered a floating-point literal)
+- When lexing a numeric literal, a `.` followed immediately by another `.` does not belong to the numeric literal.
+- Floating-point literals default to `f64`
+
+___
+
+**Boolean literals** are represented using the `true` and `false` keywords
+
+___
+
+**Rune literals** are represented by a single UTF-8 character between apostrophes (`'`) (e.g. `'a'`)
+
+___
+
+**String literals** are represented by zero or more UTF-8 characters between quotation marks (`"`) and may contain line breaks (e.g. `"hello"`, `""`)
+
+___
+
+**Array literals** are represented by a potentially empty comma-separated list of expressions enclosed between brackets (`[`) (e.g. `[]`, `[var1]`, `[1, 2, 3]`)
+
+___
+
+**Null literals** are represented by the `null` keyword
+
+___
+
+Notes:
+- Negative numeric literals (e.g. `-1`, `-1.0`) are treated as applying the negation operator (`-`) to the literal expression, not a special literal syntax.
+- String and rune delimiters terminate their respective literals unless escaped.
 
 #### Escape sequences
 
@@ -463,10 +492,8 @@ my_variable
 ### Unary operators
 
 - `++x`: Prefix increment
-- `x++`: Postfix increment
 - `--x`: Prefix decrement
-- `x--`: Postfix decrement
-- `-x`: Negative
+- `-x`: Negation
 - `!x`: Logical not
 - `~x`: Bitwise not
 - `@x`: Address-of
@@ -531,9 +558,35 @@ y = z = 3   // Initializes z with value 3 and y as a reference to z
 a : i32 = x += 2  // Assigns x + 2 to x and initializes a with the resulting value (7 in this case)
 ```
 
-### Function calls
+### Postfix operators
 
-To call a function, write the name of the function followed by the comma separated list of arguments between parenthesis.
+#### Postfix incremment
+
+Increments the target by 1 and returns its original value.
+
+Note: The target must be a mutable reference to a numeric value
+
+Ex:
+```
+x = 0
+y = x++ // y == 0; x == 1
+```
+
+#### Postfix decrement
+
+Decrements the target by 1 and returns its original value.
+
+Note: The target must be a mutable reference to a numeric value
+
+Ex:
+```
+x = 1
+y = x-- // y == 1; x == 0
+```
+
+#### Function calls
+
+To call a function, write the name of the function followed by the comma-separated list of arguments between parenthesis.
 If the function has no parameters, the function name must be followed by empty parenthesis
 
 Ex:
@@ -542,7 +595,7 @@ func1(arg1, arg2)
 func2()
 ```
 
-### Indexing
+#### Indexing
 
 - To access the elements of an array, write the name of the array followed by the index between brackets (`[]`)
 - The index must be an integer value
@@ -564,7 +617,11 @@ ref = const_array[0] // inferred readonly reference
 
 Note: Strings behave like byte arrays - `string` indexing operates on UTF-8 bytes rather than Unicode code points. This means indexing a `string` returns a `byte`
 
-### Member access
+#### Slicing
+
+See `Slices` section
+
+#### Member access
 
 To access members of an object, use the object's identifier followed by a dot (`.`) and the member's identifier.
 
@@ -705,7 +762,7 @@ for value in array
 end
 ```
 
-When iterating over an array with the reference modifier (`&`), the loop variable refers directly to each element of the array. In this context, the loop variable is of reference type `T&` where `T` is the type of the elements of the array
+When iterating over an array with the reference modifier (`&`), the loop variable refers directly to each element of the array. In this context, the loop variable is of reference type `T&` where `T` is the type of the array's elements
 
 Ex:
 ```
@@ -1012,7 +1069,7 @@ Notes:
 Use the `defer` keyword before a function call for it to be executed when exiting the current scope.
 
 Notes:
-- `defer` is stack based. This means if multiple deferred function calls are made, they are executed in last-in-first-out order
+- `defer` is stack-based. This means if multiple deferred function calls are made, they are executed in last-in-first-out order
 - Deferred function calls are executed before local values are destroyed as deferred calls may access values whose lifetime belongs to the current scope
 - The function and all arguments of a deferred call are evaluated immediately; only the invocation itself is deferred.
 
@@ -1078,7 +1135,7 @@ Dynamic arrays store their elements in separate element storage as described in 
 
 Custom types may contain padding between members or after the final member.
 
-The compiler determines the layout and amount of padding of custom types according to the alignment requirements of their members.
+The compiler determines the layout and amount of padding in custom types according to the alignment requirements of their members.
 
 ### Alignment
 
@@ -1090,7 +1147,7 @@ Dynamically allocated storage is suitably aligned for any type that can be valid
 
 Representation casts must produce storage that satisfies the alignment requirements of the target type.
 
-If a representation cast would produce an object with an invalid alignment, the program is ill-formed if this can be determined at compile time. Otherwise, the program panics at runtime.
+If a representation cast produces an object with an invalid alignment, the program is ill-formed if this can be determined at compile time. Otherwise, the program panics at runtime.
 
 ### Representation casts
 
@@ -1160,7 +1217,7 @@ end
 
 ### Fixed values
 
-A value is fixed when all data owned directly by the value is contained within its object representation and the size of that representation is known at compile time.
+A value is fixed when all data owned directly by the value is contained within its object representation, and the size of that representation is known at compile time.
 
 Fixed values do not require separately allocated storage by default.
 
@@ -1205,7 +1262,7 @@ Access through an invalidated pointer, reference, or slice is undefined behavior
 
 A move does not guarantee that the value retains the same storage address. The implementation may transfer ownership of the existing storage when possible or relocate the value into storage suitable for the destination.
 
-Relocation preserves the value being moved. Any aliases to storage owned directly by the source value are invalidated by the move regardless of whether relocation actually occurs.
+Relocation preserves the value being moved. The move invalidates any aliases to storage owned directly by the source value regardless of whether relocation actually occurs.
 
 After a value has been moved, the source variable is considered moved-from and cannot be read, moved, or otherwise used until a new value is assigned to it.
 
@@ -1232,7 +1289,7 @@ a = make MyType()
 
 ### Copy semantics
 
-By default, assignment and argument passing creates a copy of the source value.
+By default, assignment and argument passing create a copy of the source value.
 
 Copying a value performs the copy operation defined for its type:
 - For custom types, each member is copied according to its own type's copy semantics
