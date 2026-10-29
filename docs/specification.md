@@ -30,6 +30,20 @@ Notes:
 - Type modifiers are always applied from left to right. This means reading them from right to left will provide a clear understanding of the type (e.g.: `u8[]*` is a pointer to a dynamic array of 8-bit unsigned integers)
 - Type modifiers must be placed after the type (e.g.: `u8[]` is valid but `[]u8` is not) this makes code easier to parse and reason about for both the programmer and compiler
 
+### Default values
+
+|      Type      | Default |
+|:--------------:|:-------:|
+|    integer     |   `0`   |
+| floating-point |  `0.0`  |
+|    boolean     | `false` |
+|      rune      | `'\0'`  |
+|     string     |  `""`   |
+|    pointer     | `null`  |
+|  array/slice   |  `[]`   |
+
+Note: References have no default value and must always be initialized.
+
 ### More about pointers
 
 A pointer is a non-owning, nullable representation of an object's raw memory address. It can be obtained using the `@` address-of operator (e.g. `x : u8* = @y`)
