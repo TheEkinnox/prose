@@ -58,7 +58,7 @@ Notes:
 
 By default, arrays are dynamic (think C# `List` or C++ `vector`) unless a size is specified (e.g. `u8[]` would be a dynamic array of 8-bit unsigned integers and `byte[4]` would be a fixed array of four (4) bytes)
 
-The size of a fixed array must be a constant expression evaluating to an integer
+The size of a fixed array must be a constant expression evaluating to a positive integer
 
 If elements of a fixed array are not specified, they will be default initialized
 
@@ -439,7 +439,25 @@ ___
 
 ___
 
-**Array literals** are represented by a potentially empty comma-separated list of expressions enclosed between brackets (`[`) (e.g. `[]`, `[var1]`, `[1, 2, 3]`)
+**Array literals** are represented by a potentially empty comma-separated list of expressions enclosed between brackets (e.g. `[]`, `[var1]`, `[1, 2, 3]`)
+
+Notes:
+- Empty array literals have no inferred element type and must be resolved from the surrounding context.
+  - If the type can't be resolved, the program is ill-formed.
+  - Empty array literals may resolve to slices.
+- Non-empty array literals produce a fixed array whose base-type is the type of the first element.
+
+Ex:
+```
+a : i32[4] = [] // Valid - Resolves to i32[4]; all elements are default initialized
+b : i32[] = [] // Valid - Resolves to an empty dynamic i32 array
+c : i32[:] = [] // Valid - Resolves to an empty i32 slice
+// d = [] // Ill-formed - Element type cannot be inferred
+
+for v in a; end // Valid - v resolves to i32
+for v in b; end // Valid - v resolves to i32
+// for v in []; end // Ill-formed - Element type cannot be inferred
+```
 
 ___
 
