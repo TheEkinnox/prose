@@ -17,7 +17,8 @@ Postfix::Postfix(const Token& p_start, const PostfixType p_type) : start(p_start
 std::ostream& Postfix::Print(std::ostream& os, ParserDepthT depth) const
 {
     PrintAtDepth(os, depth++, magic_enum::enum_name(type));
-    return PrintAtDepth(os << '\n', depth, "Start: ") << start;
+    PrintAtDepth(os << '\n', depth, "Start: ") << start;
+    return os;
 }
 
 CallPostfix::CallPostfix(const Token& p_start) : Postfix(p_start, PostfixType::Call)
@@ -78,7 +79,8 @@ MemberAccessPostfix::MemberAccessPostfix(const Token& p_start, const Token& p_me
 std::ostream& MemberAccessPostfix::Print(std::ostream& os, ParserDepthT depth) const
 {
     Postfix::Print(os, depth++) << '\n';
-    return PrintAtDepth(os, depth, "Member: '") << member.value << '\'';
+    PrintAtDepth(os, depth, "Member: '") << member.value << '\'';
+    return os;
 }
 
 bool ParseCallPostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)

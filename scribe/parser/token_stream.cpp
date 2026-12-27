@@ -15,7 +15,7 @@ TokenStream::TokenStream(const std::vector<Token>& tokens) : m_tokens{ tokens },
     assert(tokens.back().type == TokenType::TOKEN_EOF);
 }
 
-static const Token& Peek_Impl(const std::vector<Token>& tokens, const size_t index, const uint32_t offset)
+static const Token& Peek_Impl(const std::vector<Token>& tokens LIFETIME_BOUND, const size_t index, const uint32_t offset)
 {
     return tokens[std::min(index + offset, tokens.size() - 1)];
 }

@@ -17,7 +17,8 @@ TypeModifier::TypeModifier(const Token& p_start, const ModifierType p_type) : st
 std::ostream& TypeModifier::Print(std::ostream& os, ParserDepthT depth) const
 {
     PrintAtDepth(os, depth++, magic_enum::enum_name(type));
-    return PrintAtDepth(os << '\n', depth, "Start: ") << start;
+    PrintAtDepth(os << '\n', depth, "Start: ") << start;
+    return os;
 }
 
 FixedArrayModifier::FixedArrayModifier(const Token& p_start, std::unique_ptr<Expression>&& p_size) : TypeModifier(p_start, ModifierType::FixedArray), size(std::move(p_size))

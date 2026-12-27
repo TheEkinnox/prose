@@ -5,6 +5,8 @@
 #include "parser/statements.h"
 #include "parser/types.h"
 
+#include "utility/macros.h"
+
 #include <memory>
 #include <optional>
 #include <vector>
@@ -13,7 +15,7 @@ struct Declaration : Statement
 {
     Token name;
 
-    std::ostream& PrintName(std::ostream& os, ParserDepthT depth) const;
+    std::ostream& PrintName(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
 };
 
 struct VariableDeclaration : Declaration
@@ -24,7 +26,7 @@ struct VariableDeclaration : Declaration
     std::unique_ptr<Expression> initializer;
     bool isConst;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct FunctionDeclaration : Declaration
@@ -35,7 +37,7 @@ struct FunctionDeclaration : Declaration
     std::vector<VariableDeclaration> parameters;
     Block body;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct TypeDeclaration : Declaration
@@ -44,7 +46,7 @@ struct TypeDeclaration : Declaration
 
     std::vector<VariableDeclaration> members;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct EnumElement : Declaration
@@ -53,7 +55,7 @@ struct EnumElement : Declaration
 
     std::unique_ptr<Expression> initializer;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct EnumDeclaration : Declaration
@@ -63,7 +65,7 @@ struct EnumDeclaration : Declaration
     Token type;
     std::vector<EnumElement> elements;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct AliasDeclaration : Declaration
@@ -72,7 +74,7 @@ struct AliasDeclaration : Declaration
 
     Type type;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 ParseResult ParseDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out);

@@ -5,6 +5,8 @@
 #include "parser/postfix.h"
 #include "parser/types.h"
 
+#include "utility/macros.h"
+
 #include <memory>
 #include <variant>
 
@@ -16,7 +18,7 @@ struct PostfixExpression : Expression
 {
     std::vector<std::unique_ptr<Postfix>> postfix;
 
-    std::ostream& PrintPostfix(std::ostream& os, ParserDepthT depth) const;
+    std::ostream& PrintPostfix(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
 };
 
 struct LiteralExpression : PostfixExpression
@@ -25,7 +27,7 @@ struct LiteralExpression : PostfixExpression
 
     explicit LiteralExpression(const Token& p_token);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct ArrayLiteralExpression : PostfixExpression
@@ -35,7 +37,7 @@ struct ArrayLiteralExpression : PostfixExpression
 
     ElementList elements;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct IdentifierExpression : PostfixExpression
@@ -44,7 +46,7 @@ struct IdentifierExpression : PostfixExpression
 
     explicit IdentifierExpression(const Token& p_token);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct ConstructionExpression : PostfixExpression
@@ -55,7 +57,7 @@ struct ConstructionExpression : PostfixExpression
     Type type;
     ArgumentList arguments;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct UnaryExpression : PostfixExpression
@@ -66,7 +68,7 @@ struct UnaryExpression : PostfixExpression
 
     explicit UnaryExpression(Token p_op, std::unique_ptr<Expression>&& p_operand);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct BinaryExpression : PostfixExpression
@@ -78,7 +80,7 @@ struct BinaryExpression : PostfixExpression
 
     BinaryExpression(Token p_op, std::unique_ptr<Expression>&& p_left, std::unique_ptr<Expression>&& p_right);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct MakeExpression : Expression
@@ -87,7 +89,7 @@ struct MakeExpression : Expression
 
     ConstructionExpression construction;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct SizeOfExpression : Expression
@@ -96,7 +98,7 @@ struct SizeOfExpression : Expression
 
     std::variant<Type, std::unique_ptr<Expression>> type;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 ParseResult ParseExpression(TokenStream& stream, std::unique_ptr<Expression>& out);

@@ -3,6 +3,8 @@
 
 #include "parser/fwd.h"
 
+#include "utility/macros.h"
+
 #include <cstdint>
 #include <memory>
 #include <vector>
@@ -26,7 +28,7 @@ struct TypeModifier
     TypeModifier& operator=(const TypeModifier&) = default;
     virtual ~TypeModifier() = default;
 
-    virtual std::ostream& Print(std::ostream& os, ParserDepthT depth) const;
+    virtual std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
 };
 
 struct FixedArrayModifier : TypeModifier
@@ -35,7 +37,7 @@ struct FixedArrayModifier : TypeModifier
 
     explicit FixedArrayModifier(const Token& p_start, std::unique_ptr<Expression>&& p_size);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct Type
@@ -45,7 +47,7 @@ struct Type
     Token base;
     ModifierList modifiers;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
 };
 
 bool ParseType(TokenStream& stream, Type& out);

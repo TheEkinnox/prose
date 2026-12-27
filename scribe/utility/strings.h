@@ -1,12 +1,14 @@
 #pragma once
+#include "macros.h"
+
 #include <charconv>
 #include <ostream>
 #include <string>
 
 void ReplaceAll(std::string& source, const std::string& from, const std::string& to);
-std::string_view& TrimStart(std::string_view& view);
-std::string_view& TrimEnd(std::string_view& view);
-std::string_view& Trim(std::string_view& view);
+std::string_view& TrimStart(std::string_view& view LIFETIME_BOUND);
+std::string_view& TrimEnd(std::string_view& view LIFETIME_BOUND);
+std::string_view& Trim(std::string_view& view LIFETIME_BOUND);
 
 std::string ToLower(std::string_view source);
 
@@ -23,17 +25,18 @@ concept Printable = requires(std::ostream& os, T const& t)
 };
 
 template <Printable T>
-std::ostream& operator<<(std::ostream& os, const T& t)
+std::ostream& operator<<(std::ostream& os LIFETIME_BOUND, const T& t)
 {
     t.Print(os);
     return os;
 }
 
 template <typename DepthT, typename T>
-std::ostream& PrintAtDepth(std::ostream& os, const DepthT depth, T&& arg)
+std::ostream& PrintAtDepth(std::ostream& os LIFETIME_BOUND, const DepthT depth, T&& arg)
 {
     for (DepthT i = 0; i < depth; ++i)
         os << "|  ";
 
-    return os << arg;
+    os << arg;
+    return os;
 }

@@ -9,7 +9,8 @@
 
 std::ostream& Declaration::PrintName(std::ostream& os, const ParserDepthT depth) const
 {
-    return PrintAtDepth(os, depth, "Name: '") << name.value << '\'';
+    PrintAtDepth(os, depth, "Name: '") << name.value << '\'';
+    return os;
 }
 
 std::ostream& VariableDeclaration::Print(std::ostream& os, ParserDepthT depth) const
@@ -87,7 +88,8 @@ std::ostream& EnumElement::Print(std::ostream& os, const ParserDepthT depth) con
     if (initializer)
         return initializer->Print(os << '\n', depth + 1);
 
-    return os << " None";
+    os << " None";
+    return os;
 }
 
 std::ostream& EnumDeclaration::Print(std::ostream& os, ParserDepthT depth) const

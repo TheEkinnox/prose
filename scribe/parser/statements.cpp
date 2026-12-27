@@ -76,7 +76,8 @@ std::ostream& IfStatement::Print(std::ostream& os, ParserDepthT depth) const
     if (defaultBranch)
         return defaultBranch->Print(os << '\n', depth + 1);
 
-    return os << " None";
+    os << " None";
+    return os;
 }
 
 std::ostream& WhileStatement::Print(std::ostream& os, ParserDepthT depth) const
@@ -133,7 +134,8 @@ std::ostream& SwitchStatement::Print(std::ostream& os, ParserDepthT depth) const
     if (fallback)
         return fallback->Print(os << '\n', depth + 1);
 
-    return os << " None";
+    os << " None";
+    return os;
 }
 
 static bool IsControlStatement(const TokenType t)
@@ -181,7 +183,8 @@ std::ostream& ReturnStatement::Print(std::ostream& os, ParserDepthT depth) const
     if (value)
         return value->Print(os << '\n', depth + 1);
 
-    return os << " None";
+    os << " None";
+    return os;
 }
 
 std::ostream& DeferStatement::Print(std::ostream& os, ParserDepthT depth) const

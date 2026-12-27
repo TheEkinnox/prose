@@ -4,6 +4,8 @@
 #include "parser/fwd.h"
 #include "parser/token_stream.h"
 
+#include "utility/macros.h"
+
 #include <iosfwd>
 #include <memory>
 #include <optional>
@@ -22,16 +24,16 @@ struct Statement
 
     [[nodiscard]] virtual StatementType GetType() const = 0;
 
-    virtual std::ostream& Print(std::ostream& os, ParserDepthT depth) const = 0;
-    std::ostream& PrintType(std::ostream& os, ParserDepthT depth) const;
-    std::ostream& PrintStart(std::ostream& os, ParserDepthT depth) const;
+    virtual std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const = 0;
+    std::ostream& PrintType(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
+    std::ostream& PrintStart(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
 };
 
 struct Block
 {
     std::vector<std::unique_ptr<Statement>> statements;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
 };
 
 struct NamedBlock : Statement
@@ -40,14 +42,14 @@ struct NamedBlock : Statement
 
     Block body;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct ConditionalBlock : NamedBlock
 {
     std::unique_ptr<Expression> condition;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct IfStatement : Statement
@@ -58,21 +60,21 @@ struct IfStatement : Statement
     std::vector<ConditionalBlock> conditionalBranches;
     std::optional<NamedBlock> defaultBranch;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct WhileStatement : ConditionalBlock
 {
     T_STATEMENT(WhileStatement)
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct RepeatStatement : ConditionalBlock
 {
     T_STATEMENT(RepeatStatement)
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct ForStatement : Statement
@@ -84,14 +86,14 @@ struct ForStatement : Statement
     std::unique_ptr<Expression> range;
     Block body;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct SwitchCase : ConditionalBlock
 {
     bool isFallthrough;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct SwitchStatement : Statement
@@ -102,7 +104,7 @@ struct SwitchStatement : Statement
     std::vector<SwitchCase> cases;
     std::optional<NamedBlock> fallback;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct ControlStatement : Statement
@@ -110,7 +112,7 @@ struct ControlStatement : Statement
     explicit ControlStatement(const Token& p_start);
 
     [[nodiscard]] StatementType GetType() const override;
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct ReturnStatement : ControlStatement
@@ -121,7 +123,7 @@ struct ReturnStatement : ControlStatement
 
     explicit ReturnStatement(const Token& p_start);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct DeferStatement : Statement
@@ -130,14 +132,14 @@ struct DeferStatement : Statement
 
     std::unique_ptr<PostfixExpression> call;
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct ScopeStatement : NamedBlock
 {
     T_STATEMENT(ScopeStatement)
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 bool ParseBlock(TokenStream& stream, Block& out, const Token& start);

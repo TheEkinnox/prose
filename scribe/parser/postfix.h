@@ -1,6 +1,7 @@
 #pragma once
 #include "lexer/lexer.h"
 #include "parser/fwd.h"
+#include "utility/macros.h"
 
 #include <memory>
 #include <vector>
@@ -25,7 +26,7 @@ struct Postfix
     Postfix& operator=(const Postfix&) = default;
     virtual ~Postfix() = default;
 
-    virtual std::ostream& Print(std::ostream& os, ParserDepthT depth) const;
+    virtual std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const;
 };
 
 struct CallPostfix : Postfix
@@ -36,7 +37,7 @@ struct CallPostfix : Postfix
 
     explicit CallPostfix(const Token& p_start);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct IndexPostfix : Postfix
@@ -45,7 +46,7 @@ struct IndexPostfix : Postfix
 
     explicit IndexPostfix(const Token& p_start, std::unique_ptr<Expression>&& p_index);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct SlicePostfix : Postfix
@@ -54,7 +55,7 @@ struct SlicePostfix : Postfix
 
     explicit SlicePostfix(const Token& p_start, std::unique_ptr<Expression>&& p_begin, std::unique_ptr<Expression>&& p_end);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 struct MemberAccessPostfix : Postfix
@@ -63,7 +64,7 @@ struct MemberAccessPostfix : Postfix
 
     explicit MemberAccessPostfix(const Token& p_start, const Token& p_member);
 
-    std::ostream& Print(std::ostream& os, ParserDepthT depth) const override;
+    std::ostream& Print(std::ostream& os LIFETIME_BOUND, ParserDepthT depth) const override;
 };
 
 bool ParsePostfix(TokenStream& stream, std::unique_ptr<Postfix>& out);

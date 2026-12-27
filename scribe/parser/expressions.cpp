@@ -52,7 +52,8 @@ std::ostream& ArrayLiteralExpression::Print(std::ostream& os, ParserDepthT depth
             element->Print(os << '\n', depth + 1);
     }
 
-    return PrintPostfix(os << '\n', depth);
+    PrintPostfix(os << '\n', depth);
+    return os;
 }
 
 IdentifierExpression::IdentifierExpression(const Token& p_token)
@@ -67,7 +68,7 @@ std::ostream& IdentifierExpression::Print(std::ostream& os, ParserDepthT depth) 
     return PrintPostfix(os, depth);
 }
 
-static std::ostream& PrintConstructionExpression_Internal(const ConstructionExpression& expression, std::ostream& os, ParserDepthT depth)
+static std::ostream& PrintConstructionExpression_Internal(const ConstructionExpression& expression, std::ostream& os LIFETIME_BOUND, ParserDepthT depth)
 {
     PrintAtDepth(os, depth, "Type:\n");
     expression.type.Print(os, depth + 1) << '\n';

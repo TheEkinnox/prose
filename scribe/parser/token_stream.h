@@ -1,6 +1,9 @@
 #pragma once
 #include "lexer/token_type.h"
+
 #include "parser/fwd.h"
+
+#include "utility/macros.h"
 
 #include <functional>
 #include <vector>
@@ -8,7 +11,7 @@
 class TokenStream
 {
 public:
-    explicit TokenStream(const std::vector<Token>& tokens);
+    explicit TokenStream(const std::vector<Token>& tokens LIFETIME_BOUND);
     using ConditionFunc = std::function<bool(TokenType)>;
 
     [[nodiscard]] const Token& Peek() const;

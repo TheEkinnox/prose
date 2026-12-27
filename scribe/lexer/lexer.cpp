@@ -264,7 +264,8 @@ std::string Token::GetValueString() const
 
 std::ostream& Token::Print(std::ostream& os) const
 {
-    return os << '(' << line << ':' << column << ") " << magic_enum::enum_name(type) << (value.empty() ? "" : "(" + GetValueString() + ")");
+    os << '(' << line << ':' << column << ") " << magic_enum::enum_name(type) << (value.empty() ? "" : "(" + GetValueString() + ")");
+    return os;
 }
 
 static void PushTerminator(std::vector<Token>& tokensOut, const Cursor& cursor)
