@@ -44,6 +44,7 @@ namespace
     {
     };
 
+    CLANG_IGNORE_WARNING_PUSH("-Wlifetime-safety-invalidation")
     bool LoadTokenStreamFromString(std::string_view tokensStr, std::vector<Token>& out)
     {
         out.clear();
@@ -107,6 +108,7 @@ namespace
 
         return true;
     }
+    CLANG_IGNORE_WARNING_POP
 } // namespace
 
 CLANG_IGNORE_WARNING_PUSH("-Wglobal-constructors")

@@ -85,8 +85,6 @@ std::ostream& MemberAccessPostfix::Print(std::ostream& os, ParserDepthT depth) c
 
 bool ParseCallPostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)
 {
-    out = nullptr;
-
     Token token;
     if (!stream.Expect(TokenType::LPAREN, token))
         return false;
@@ -115,7 +113,6 @@ bool ParseCallPostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)
 
 static bool ParseIndexOrSlicePostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)
 {
-    out = nullptr;
     Token token;
     if (!stream.Expect(TokenType::LBRACKET, token))
         return false;
@@ -147,7 +144,6 @@ static bool ParseIndexOrSlicePostfix(TokenStream& stream, std::unique_ptr<Postfi
 
 static bool ParseMemberAccessPostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)
 {
-    out = nullptr;
     Token token;
 
     if (!stream.Expect(TokenType::DOT, token))
@@ -163,30 +159,21 @@ static bool ParseMemberAccessPostfix(TokenStream& stream, std::unique_ptr<Postfi
 
 bool ParsePostfix(TokenStream& stream, std::unique_ptr<Postfix>& out)
 {
-    out = nullptr;
     switch (stream.Peek().type)
     {
     case TokenType::LPAREN:
-        if (!ParseCallPostfix(stream, out))
-            return false;
-        break;
+        return ParseCallPostfix(stream, out);
     case TokenType::LBRACKET:
-        if (!ParseIndexOrSlicePostfix(stream, out))
-            return false;
-        break;
+        return ParseIndexOrSlicePostfix(stream, out);
     case TokenType::DOT:
-        if (!ParseMemberAccessPostfix(stream, out))
-            return false;
-        break;
+        return ParseMemberAccessPostfix(stream, out);
     case TokenType::OP_INC:
         out = std::make_unique<Postfix>(stream.Consume(), PostfixType::Increment);
-        break;
+        return true;
     case TokenType::OP_DEC:
         out = std::make_unique<Postfix>(stream.Consume(), PostfixType::Decrement);
-        break;
+        return true;
     default:
-        break;
+        return false;
     }
-
-    return out != nullptr;
 }

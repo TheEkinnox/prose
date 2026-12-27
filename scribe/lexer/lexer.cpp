@@ -277,6 +277,7 @@ static void PushTerminator(std::vector<Token>& tokensOut, const Cursor& cursor)
     tokensOut.emplace_back(TokenType::TERMINATOR, terminatorStr, cursor.line, cursor.column);
 }
 
+CLANG_IGNORE_WARNING_PUSH("-Wlifetime-safety-invalidation")
 bool Tokenize(const std::string_view source, std::vector<Token>& tokensOut)
 {
     tokensOut.clear();
@@ -426,3 +427,4 @@ bool Tokenize(const std::string_view source, std::vector<Token>& tokensOut)
     tokensOut.emplace_back(TokenType::TOKEN_EOF, "", cursor.line, cursor.column);
     return true;
 }
+CLANG_IGNORE_WARNING_POP

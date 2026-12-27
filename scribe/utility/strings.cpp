@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+CLANG_IGNORE_WARNING_PUSH("-Wlifetime-safety-invalidation")
 void ReplaceAll(std::string& source, const std::string& from, const std::string& to)
 {
     if (from.empty())
@@ -14,6 +15,7 @@ void ReplaceAll(std::string& source, const std::string& from, const std::string&
         pos += to.length();
     }
 }
+CLANG_IGNORE_WARNING_POP
 
 std::string_view& TrimStart(std::string_view& view)
 {

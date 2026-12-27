@@ -211,8 +211,6 @@ static bool RequireExpression(TokenStream& stream, std::unique_ptr<Expression>& 
 
 static bool ParseArrayLiteralExpression(TokenStream& stream, std::unique_ptr<Expression>& out)
 {
-    out = nullptr;
-
     ArrayLiteralExpression arrLit{};
     if (!stream.Expect(TokenType::LBRACKET, arrLit.start))
         return false;
@@ -252,8 +250,6 @@ static bool ParseArrayLiteralExpression(TokenStream& stream, std::unique_ptr<Exp
 
 static bool ParseUnaryExpression(TokenStream& stream, std::unique_ptr<Expression>& out)
 {
-    out = nullptr;
-
     Token token;
     if (!stream.Expect(IsUnaryOperator, token, "Expected unary operator"))
         return false;
@@ -269,14 +265,11 @@ static bool ParseUnaryExpression(TokenStream& stream, std::unique_ptr<Expression
 static bool ParseParenthesizedExpression(TokenStream& stream, std::unique_ptr<Expression>& out)
 {
     Token token;
-    out = nullptr;
     return stream.Expect(TokenType::LPAREN, token) && RequireExpression(stream, out) && stream.Expect(TokenType::RPAREN, token);
 }
 
 static bool ParseConstructionExpression(TokenStream& stream, std::unique_ptr<Expression>& out)
 {
-    out = nullptr;
-
     ConstructionExpression construct{};
     if (!ParseType(stream, construct.type))
         return false;
@@ -306,8 +299,6 @@ static bool ParseConstructionExpression(TokenStream& stream, std::unique_ptr<Exp
 
 static bool ParseMakeExpression(TokenStream& stream, std::unique_ptr<Expression>& out)
 {
-    out = nullptr;
-
     MakeExpression makeExpr{};
     if (!stream.Expect(TokenType::KW_MAKE, makeExpr.start))
         return false;
@@ -323,8 +314,6 @@ static bool ParseMakeExpression(TokenStream& stream, std::unique_ptr<Expression>
 
 static bool ParseSizeofExpression(TokenStream& stream, std::unique_ptr<Expression>& out)
 {
-    out = nullptr;
-
     SizeOfExpression sizeOfExpr{};
     if (!stream.Expect(TokenType::KW_SIZEOF, sizeOfExpr.start))
         return false;
@@ -358,7 +347,6 @@ static bool ParseSizeofExpression(TokenStream& stream, std::unique_ptr<Expressio
 
 static ParseResult ParseExpression(TokenStream& stream, std::unique_ptr<Expression>& out, const BindingPower::ValueT minBindingPower)
 {
-    out = nullptr;
     Token token = stream.Peek();
 
     std::unique_ptr<Expression> lhs;

@@ -45,9 +45,10 @@ std::ostream& Type::Print(std::ostream& os, const ParserDepthT depth) const
     return os;
 }
 
+CLANG_IGNORE_WARNING_PUSH("-Wlifetime-safety-invalidation")
 static bool ParseModifier(TokenStream& stream, std::unique_ptr<TypeModifier>& out)
 {
-    out = nullptr;
+    out.reset();
 
     Token token;
     if (stream.ConsumeIf(TokenType::OP_STAR, token))
@@ -90,6 +91,7 @@ static bool ParseModifier(TokenStream& stream, std::unique_ptr<TypeModifier>& ou
 
     return out != nullptr;
 }
+CLANG_IGNORE_WARNING_POP
 
 bool ParseType(TokenStream& stream, Type& out)
 {

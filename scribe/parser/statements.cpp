@@ -242,8 +242,6 @@ static bool ParseConditionalBlock(TokenStream& stream, ConditionalBlock& out, co
 
 static bool ParseIfStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     Token elseToken{};
     const auto branchExitFunc = [&elseToken, &stream](const TokenType t)
     {
@@ -299,8 +297,6 @@ static bool ParseIfStatement(TokenStream& stream, std::unique_ptr<Statement>& ou
 
 static bool ParseWhileStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     WhileStatement statement{};
     if (!ParseConditionalBlock(stream, statement, TokenType::KW_WHILE, IsEnd))
         return false;
@@ -311,8 +307,6 @@ static bool ParseWhileStatement(TokenStream& stream, std::unique_ptr<Statement>&
 
 static bool ParseRepeatStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     RepeatStatement statement{};
     if (!stream.Expect(TokenType::KW_REPEAT, statement.start))
         return false;
@@ -338,8 +332,6 @@ static bool ParseRepeatStatement(TokenStream& stream, std::unique_ptr<Statement>
 
 static bool ParseForStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     ForStatement statement{};
     if (!stream.Expect(TokenType::KW_FOR, statement.start))
         return false;
@@ -366,8 +358,6 @@ static bool ParseForStatement(TokenStream& stream, std::unique_ptr<Statement>& o
 
 static bool ParseSwitchStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     SwitchStatement statement{};
     if (!stream.Expect(TokenType::KW_SWITCH, statement.start))
         return false;
@@ -446,8 +436,6 @@ static bool ParseSwitchStatement(TokenStream& stream, std::unique_ptr<Statement>
 
 static bool ParseReturnStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     Token token;
     if (!stream.Expect(TokenType::KW_RETURN, token))
         return false;
@@ -462,8 +450,6 @@ static bool ParseReturnStatement(TokenStream& stream, std::unique_ptr<Statement>
 
 static bool ParseDeferStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     DeferStatement statement{};
     if (!stream.Expect(TokenType::KW_DEFER, statement.start))
         return false;
@@ -485,8 +471,6 @@ static bool ParseDeferStatement(TokenStream& stream, std::unique_ptr<Statement>&
 
 static bool ParseScopeStatement(TokenStream& stream, std::unique_ptr<Statement>& out)
 {
-    out = nullptr;
-
     ScopeStatement statement{};
     if (!stream.Expect(TokenType::KW_SCOPE, statement.start))
         return false;

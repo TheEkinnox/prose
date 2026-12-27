@@ -184,16 +184,14 @@ static bool RequireVariableDeclaration(TokenStream& stream, std::unique_ptr<Decl
     return false;
 }
 
-static bool ParseFunctionDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
+static ParseResult ParseFunctionDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
 {
-    out = nullptr;
-
     FunctionDeclaration function{};
     if (!stream.Expect(TokenType::KW_FN, function.start))
-        return false;
+        return ParseResult::Failure;
 
     if (!stream.Expect(TokenType::IDENTIFIER, function.name))
-        return false;
+        return ParseResult::Failure;
 
     Token token;
     if (stream.ConsumeIf(TokenType::LPAREN, token))
@@ -203,11 +201,11 @@ static bool ParseFunctionDeclaration(TokenStream& stream, std::unique_ptr<Declar
         while (!stream.Is(TokenType::RPAREN))
         {
             if (!isFirst && !stream.Expect(TokenType::COMMA, token))
-                return false;
+                return ParseResult::Failure;
 
             std::unique_ptr<Declaration> parameter;
             if (!RequireVariableDeclaration(stream, parameter))
-                return false;
+                return ParseResult::Failure;
 
             auto& parameterDecl = static_cast<VariableDeclaration&>(*parameter);
             if (parameterDecl.initializer)
@@ -217,7 +215,7 @@ static bool ParseFunctionDeclaration(TokenStream& stream, std::unique_ptr<Declar
             else if (hasDefault)
             {
                 LogError(parameterDecl.name, "Defaulted parameters must be last");
-                return false;
+                return ParseResult::Failure;
             }
 
             function.parameters.emplace_back(std::move(parameterDecl));
@@ -225,14 +223,14 @@ static bool ParseFunctionDeclaration(TokenStream& stream, std::unique_ptr<Declar
         }
 
         if (!stream.Expect(TokenType::RPAREN, token))
-            return false;
+            return ParseResult::Failure;
     }
 
     if (stream.ConsumeIf(TokenType::COLON, token))
     {
         Type returnType;
         if (!ParseType(stream, returnType))
-            return false;
+            return ParseResult::Failure;
 
         function.type = std::move(returnType);
     }
@@ -242,62 +240,58 @@ static bool ParseFunctionDeclaration(TokenStream& stream, std::unique_ptr<Declar
     }
 
     if (!stream.ExpectSeparator(token))
-        return false;
+        return ParseResult::Failure;
 
     if (token.type != TokenType::KW_END)
     {
         if (!ParseBlock(stream, function.body, function.start))
-            return false;
+            return ParseResult::Failure;
     }
 
     out = std::make_unique<FunctionDeclaration>(std::move(function));
-    return true;
+    return ParseResult::Success;
 }
 
-static bool ParseTypeDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
+static ParseResult ParseTypeDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
 {
-    out = nullptr;
-
     TypeDeclaration type{};
     if (!stream.Expect(TokenType::KW_TYPE, type.start))
-        return false;
+        return ParseResult::Failure;
 
     Token token;
     if (!stream.Expect(TokenType::IDENTIFIER, type.name) || !stream.ExpectSeparator(token))
-        return false;
+        return ParseResult::Failure;
 
     if (token.type == TokenType::TOKEN_EOF)
     {
         LogError(token, "Expected type member or end");
-        return false;
+        return ParseResult::Failure;
     }
 
     while (token.type != TokenType::KW_END && !stream.ConsumeIf(TokenType::KW_END, token))
     {
         std::unique_ptr<Declaration> member;
         if (!RequireVariableDeclaration(stream, member))
-            return false;
+            return ParseResult::Failure;
 
         if (!stream.ExpectSeparator(token))
-            return false;
+            return ParseResult::Failure;
 
         type.members.emplace_back(std::move(static_cast<VariableDeclaration&>(*member)));
     }
 
     out = std::make_unique<TypeDeclaration>(std::move(type));
-    return true;
+    return ParseResult::Success;
 }
 
-static bool ParseEnumDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
+static ParseResult ParseEnumDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
 {
-    out = nullptr;
-
     EnumDeclaration declaration{};
     if (!stream.Expect(TokenType::KW_ENUM, declaration.start))
-        return false;
+        return ParseResult::Failure;
 
     if (!stream.Expect(TokenType::IDENTIFIER, declaration.name))
-        return false;
+        return ParseResult::Failure;
 
     Token token;
     if (stream.ConsumeIf(TokenType::COLON, token))
@@ -305,33 +299,33 @@ static bool ParseEnumDeclaration(TokenStream& stream, std::unique_ptr<Declaratio
         Token type;
         const auto checkFunc = [](const TokenType t) { return t == TokenType::IDENTIFIER || IsNumericType(t); };
         if (!stream.Expect(checkFunc, type, "Expected identifier or built-in numeric type"))
-            return false;
+            return ParseResult::Failure;
 
         declaration.type = type;
     }
 
     if (!stream.Expect(TokenType::TERMINATOR, token))
-        return false;
+        return ParseResult::Failure;
 
     while (!stream.ConsumeIf(TokenType::KW_END, token))
     {
         EnumElement element;
         if (!stream.Expect(TokenType::IDENTIFIER, element.name))
-            return false;
+            return ParseResult::Failure;
 
         if (stream.ConsumeIf(TokenType::OP_ASSIGN, token))
         {
             if (!RequireExpression(stream, element.initializer))
-                return false;
+                return ParseResult::Failure;
         }
         else if (!IsSeparator(stream.Peek().type))
         {
             LogError(stream.Peek(), "Expected assignment or separator");
-            return false;
+            return ParseResult::Failure;
         }
 
         if (!stream.Expect(TokenType::TERMINATOR, token))
-            return false;
+            return ParseResult::Failure;
 
         declaration.elements.emplace_back(std::move(element));
     }
@@ -339,33 +333,31 @@ static bool ParseEnumDeclaration(TokenStream& stream, std::unique_ptr<Declaratio
     if (declaration.elements.empty())
     {
         LogError(token, "Enum declaration must not be empty");
-        return false;
+        return ParseResult::Failure;
     }
 
     out = std::make_unique<EnumDeclaration>(std::move(declaration));
-    return true;
+    return ParseResult::Success;
 }
 
-static bool ParseAliasDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
+static ParseResult ParseAliasDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
 {
-    out = nullptr;
-
     AliasDeclaration alias{};
     if (!stream.Expect(TokenType::KW_ALIAS, alias.start))
-        return false;
+        return ParseResult::Failure;
 
     if (!stream.Expect(TokenType::IDENTIFIER, alias.name))
-        return false;
+        return ParseResult::Failure;
 
     Token token;
     if (!stream.Expect(TokenType::OP_ASSIGN, token))
-        return false;
+        return ParseResult::Failure;
 
     if (!ParseType(stream, alias.type))
-        return false;
+        return ParseResult::Failure;
 
     out = std::make_unique<AliasDeclaration>(std::move(alias));
-    return true;
+    return ParseResult::Success;
 }
 
 ParseResult ParseDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& out)
@@ -376,13 +368,13 @@ ParseResult ParseDeclaration(TokenStream& stream, std::unique_ptr<Declaration>& 
     case TokenType::IDENTIFIER:
         return ParseVariableDeclaration(stream, out);
     case TokenType::KW_FN:
-        return ParseFunctionDeclaration(stream, out) ? ParseResult::Success : ParseResult::Failure;
+        return ParseFunctionDeclaration(stream, out);
     case TokenType::KW_TYPE:
-        return ParseTypeDeclaration(stream, out) ? ParseResult::Success : ParseResult::Failure;
+        return ParseTypeDeclaration(stream, out);
     case TokenType::KW_ENUM:
-        return ParseEnumDeclaration(stream, out) ? ParseResult::Success : ParseResult::Failure;
+        return ParseEnumDeclaration(stream, out);
     case TokenType::KW_ALIAS:
-        return ParseAliasDeclaration(stream, out) ? ParseResult::Success : ParseResult::Failure;
+        return ParseAliasDeclaration(stream, out);
     default:
         return ParseResult::None;
     }
